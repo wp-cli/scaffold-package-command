@@ -877,26 +877,8 @@ EOT;
 
 		$copy_source[ $package_root ]['behat.yml'] = $package_dir;
 
-		$travis_tags           = [ 'cache', 'env', 'matrix', 'before_install', 'install', 'before_script', 'script' ];
-		$travis_tag_overwrites = [];
-		$travis_tag_appends    = [];
-		$travis_append         = '';
 		if ( 'travis' === $assoc_args['ci'] ) {
 			$copy_source[ $package_root ]['templates/.travis.yml'] = $package_dir;
-
-			// Allow a package to overwrite or append to Travis tags.
-			foreach ( $travis_tags as $travis_tag ) {
-				if ( file_exists( $package_dir . 'travis-' . $travis_tag . '.yml' ) ) {
-					$travis_tag_overwrites[ $travis_tag ] = file_get_contents( $package_dir . 'travis-' . $travis_tag . '.yml' );
-				} elseif ( file_exists( $package_dir . 'travis-' . $travis_tag . '-append.yml' ) ) {
-					$travis_tag_appends[ $travis_tag ] = file_get_contents( $package_dir . 'travis-' . $travis_tag . '-append.yml' );
-				}
-			}
-
-			// Allow a package to append to Travis.
-			if ( file_exists( $package_dir . 'travis-append.yml' ) ) {
-				$travis_append = file_get_contents( $package_dir . 'travis-append.yml' );
-			}
 		} elseif ( 'circle' === $assoc_args['ci'] ) {
 			$copy_source[ $package_root ]['.circleci/config.yml'] = $package_dir . '.circleci/';
 		} elseif ( 'github' === $assoc_args['ci'] ) {
