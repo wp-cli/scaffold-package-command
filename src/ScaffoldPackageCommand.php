@@ -445,7 +445,7 @@ EOT;
 			}
 
 			/**
-			 * @var null|array{name: string, description: string, longdesc: string, hook: string, alias?: string, subcommands: array<array{name: string, description: string, longdesc: string, hook: string}>} $cmd_dump
+			 * @var null|array{name: string, description: string, longdesc: string, hook: string, alias?: string, subcommands: array<array{name: string, description: string, longdesc: string, hook: string, alias?: string}>} $cmd_dump
 			 */
 
 			chdir( $cwd );
@@ -1000,10 +1000,10 @@ EOT;
 		WP_CLI::log( $filename );
 		if ( ! $force ) {
 			do {
-				$answer      = \cli\prompt(
+				$answer = \cli\prompt(
 					'Skip this file, or replace it with scaffolding?',
-					$default = false,
-					$marker  = '[s/r]: '
+					false,
+					'[s/r]: '
 				);
 			} while ( ! in_array( $answer, [ 's', 'r' ], true ) );
 			$should_write_file = 'r' === $answer;
