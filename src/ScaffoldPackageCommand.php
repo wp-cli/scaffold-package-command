@@ -869,6 +869,7 @@ EOT;
 		}
 
 		$package_root = dirname( __DIR__ );
+		$copy_source  = [];
 
 		// Only create a sample feature file when none exist
 		if ( ! glob( $features_dir . '/*.feature' ) ) {
@@ -1029,7 +1030,7 @@ EOT;
 
 			if ( ! file_put_contents( $filename, $contents ) ) {
 				WP_CLI::error( "Error creating file: $filename" );
-			} elseif ( $should_write_file ) {
+			} else {
 				$wrote_files[] = $filename;
 			}
 		}
