@@ -43,6 +43,9 @@ jobs:
       - name: Install composer packages
         run: composer install
 
+      - name: Run PHPUnit
+        run: composer phpunit
+
       - name: Run Behat
         run: composer behat
         env:

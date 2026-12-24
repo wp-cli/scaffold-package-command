@@ -74,6 +74,10 @@ Feature: Scaffold the test suite for an existing package
     And the community-command/.github/workflows/testing.yml file should exist
     And the community-command/.github/workflows/testing.yml file should contain:
       """
+      composer phpunit
+      """
+    And the community-command/.github/workflows/testing.yml file should contain:
+      """
       composer behat
       """
     And the community-command/.github/workflows/testing.yml file should contain:
@@ -117,6 +121,10 @@ Feature: Scaffold the test suite for an existing package
     When I run `wp scaffold package-tests community-command --ci=github`
     Then STDOUT should not be empty
     And the community-command/.github/workflows/testing.yml file should exist
+    And the community-command/.github/workflows/testing.yml file should contain:
+      """
+      composer phpunit
+      """
     And the community-command/.github/workflows/testing.yml file should contain:
       """
       composer behat
