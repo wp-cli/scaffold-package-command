@@ -808,15 +808,6 @@ EOT;
 	 * `$PATH`. Once you've done so, you can run the tests for a project by
 	 * calling `behat`.
 	 *
-	 * For Travis CI, specially-named files in the package directory can be
-	 * used to modify the generated `.travis.yml`, where `<tag>` is one of
-	 * 'cache', 'env', 'matrix', 'before_install', 'install', 'before_script', 'script':
-	 * * `travis-<tag>.yml` - contents used for `<tag>:` (if present following ignored)
-	 * * `travis-<tag>-append.yml` - contents appended to generated `<tag>:`
-	 *
-	 * You can also append to the generated `.travis.yml` with the file:
-	 * * `travis-append.yml` - contents appended to generated `.travis.yml`
-	 *
 	 * ## ENVIRONMENT
 	 *
 	 * The `features/bootstrap/FeatureContext.php` file expects the
