@@ -62,7 +62,7 @@ Feature: Scaffold WP-CLI commands
       wp-cli/foo
       """
     And the {PACKAGE_PATH}/local/wp-cli/foo/wp-cli.yml file should exist
-    And the {PACKAGE_PATH}/local/wp-cli/foo/.travis.yml file should not exist
+    And the {PACKAGE_PATH}/local/wp-cli/foo/.github/workflows/testing.yml file should not exist
     And the {PACKAGE_PATH}/local/wp-cli/foo/.github/PULL_REQUEST_TEMPLATE file should exist
     And the {PACKAGE_PATH}/local/wp-cli/foo/.github/ISSUE_TEMPLATE file should exist
     And the {PACKAGE_PATH}/local/wp-cli/foo/.github/ISSUE_TEMPLATE file should contain:
@@ -154,7 +154,7 @@ Feature: Scaffold WP-CLI commands
     And the custom-directory/LICENSE file should exist
     And the custom-directory/hello-world-command.php file should exist
     And the custom-directory/wp-cli.yml file should exist
-    And the custom-directory/.travis.yml file should not exist
+    And the custom-directory/.github/workflows/testing.yml file should not exist
 
     When I run `composer -q -n --working-dir=custom-directory/ install`
     And I run `wp --require=custom-directory/hello-world-command.php hello-world`
@@ -225,7 +225,8 @@ Feature: Scaffold WP-CLI commands
     And the {PACKAGE_PATH}/local/wp-cli/with-tests/composer.json file should exist
     And the {PACKAGE_PATH}/local/wp-cli/with-tests/hello-world-command.php file should exist
     And the {PACKAGE_PATH}/local/wp-cli/with-tests/wp-cli.yml file should exist
-    And the {PACKAGE_PATH}/local/wp-cli/with-tests/.travis.yml file should exist
+    And the {PACKAGE_PATH}/local/wp-cli/with-tests/.github/workflows/testing.yml file should exist
+    And the {PACKAGE_PATH}/local/wp-cli/with-tests/.travis.yml file should not exist
 
     When I run `composer -q -n --working-dir={PACKAGE_PATH}/local/wp-cli/with-tests/ install`
     And I run `wp --require={PACKAGE_PATH}/local/wp-cli/with-tests/hello-world-command.php hello-world`

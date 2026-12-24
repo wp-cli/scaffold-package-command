@@ -55,7 +55,7 @@ Feature: Scaffold the test suite for an existing package
 
     When I run `wp scaffold package-tests community-command`
     Then STDOUT should not be empty
-    And the community-command/.travis.yml file should exist
+    And the community-command/.github/workflows/testing.yml file should exist
     And the community-command/features directory should contain:
       """
       load-wp-cli.feature
@@ -68,18 +68,23 @@ Feature: Scaffold the test suite for an existing package
       """
     And the return code should be 1
 
-  Scenario: Scaffolds .travis.yml configuration file by default
+  Scenario: Scaffolds GitHub Actions configuration file by default
     When I run `wp scaffold package-tests community-command`
     Then STDOUT should not be empty
-    And the community-command/.travis.yml file should exist
-    And the community-command/.travis.yml file should contain:
+    And the community-command/.github/workflows/testing.yml file should exist
+    And the community-command/.github/workflows/testing.yml file should contain:
       """
-      - composer prepare-tests
+      composer phpunit
       """
-    And the community-command/.travis.yml file should contain:
+    And the community-command/.github/workflows/testing.yml file should contain:
       """
-      - composer behat
+      composer behat
       """
+    And the community-command/.github/workflows/testing.yml file should contain:
+      """
+      actions/checkout
+      """
+    And the community-command/.travis.yml file should not exist
     And the community-command/.circleci/config.yml file should not exist
 
   Scenario: Scaffolds CircleCI configuration file with argument
@@ -94,12 +99,32 @@ Feature: Scaffold the test suite for an existing package
       """
       composer test
       """
+    And the community-command/.github/workflows/testing.yml file should not exist
     And the community-command/.travis.yml file should not exist
 
-  Scenario: Scaffolds Github Actions configuration file with argument
+  Scenario: Scaffolds Travis CI configuration file with argument
+    When I run `wp scaffold package-tests community-command --ci=travis`
+    Then STDOUT should not be empty
+    And the community-command/.travis.yml file should exist
+    And the community-command/.travis.yml file should contain:
+      """
+      - composer prepare-tests
+      """
+    And the community-command/.travis.yml file should contain:
+      """
+      - composer behat
+      """
+    And the community-command/.github/workflows/testing.yml file should not exist
+    And the community-command/.circleci/config.yml file should not exist
+
+  Scenario: Scaffolds GitHub Actions configuration file with argument
     When I run `wp scaffold package-tests community-command --ci=github`
     Then STDOUT should not be empty
     And the community-command/.github/workflows/testing.yml file should exist
+    And the community-command/.github/workflows/testing.yml file should contain:
+      """
+      composer phpunit
+      """
     And the community-command/.github/workflows/testing.yml file should contain:
       """
       composer behat
@@ -109,6 +134,7 @@ Feature: Scaffold the test suite for an existing package
       actions/checkout
       """
     And the community-command/.travis.yml file should not exist
+    And the community-command/.circleci/config.yml file should not exist
 
   Scenario: Don't scaffold features/load-wp-cli.feature when a feature file already exists
     When I run `wp scaffold package-tests community-command`

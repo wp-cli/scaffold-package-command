@@ -44,7 +44,7 @@ Feature: Scaffold a README.md file for an existing package
       """
     And the {PACKAGE_PATH}/local/wp-cli/default-readme/README.md file should contain:
       """
-      [![Build Status](https://travis-ci.org/wp-cli/default-readme.svg?branch=main)
+      [![Testing](https://github.com/wp-cli/default-readme/actions/workflows/testing.yml/badge.svg)](https://github.com/wp-cli/default-readme/actions/workflows/testing.yml)
       """
     And the {PACKAGE_PATH}/local/wp-cli/default-readme/README.md file should contain:
       """
@@ -84,7 +84,11 @@ Feature: Scaffold a README.md file for an existing package
       """
     And the {PACKAGE_PATH}/local/wp-cli/custom-branch/README.md file should contain:
       """
-      [![Build Status](https://travis-ci.org/wp-cli/custom-branch.svg?branch=custom)
+      [![Testing](https://github.com/wp-cli/custom-branch/actions/workflows/testing.yml/badge.svg)](https://github.com/wp-cli/custom-branch/actions/workflows/testing.yml)
+      """
+    And the {PACKAGE_PATH}/local/wp-cli/custom-branch/README.md file should contain:
+      """
+      wp package install wp-cli/custom-branch:dev-custom
       """
     And the {PACKAGE_PATH}/local/wp-cli/custom-branch/README.md file should contain:
       """
